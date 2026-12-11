@@ -26,17 +26,22 @@ const sendCodeToAI = async (data) => {
             status: error.response?.status,
             response: error.response?.data
         });
-if (
-    error.code === "ECONNREFUSED" ||
-    error.code === "ETIMEDOUT" ||
-    error.code === "ECONNABORTED" ||
-    error.code === "ENOTFOUND" ||
-    error.code === "EAI_AGAIN"
-) {
-    return res.status(503).json({
-        message: "AI service is currently unavailable"
-    });
-}
+
+        if (
+            error.code === "ECONNREFUSED" ||
+            error.code === "ETIMEDOUT" ||
+            error.code === "ECONNABORTED" ||
+            error.code === "ENOTFOUND" ||
+            error.code === "EAI_AGAIN" ||
+            (error.response && error.response.status >= 500)
+        ) {
+            const serviceError = new Error(
+                "AI service is currently unavailable"
+            );
+            serviceError.statusCode = 503;
+            throw serviceError;
+        }
+
         throw error;
     }
 };

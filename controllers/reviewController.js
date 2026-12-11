@@ -96,8 +96,14 @@ const reviewCode = async (req, res) => {
             issues: aiResult.issues
         });
 
-    } catch (error) {
+   } catch (error) {
         console.error("Code Review Error:", error.message);
+
+        if (error.statusCode === 503) {
+            return res.status(503).json({
+                message: "AI service is currently unavailable"
+            });
+        }
 
         if (
             error.code === "ECONNREFUSED" ||
