@@ -8,7 +8,7 @@ const express = require("express");
 const cors = require("cors");
 
 const reviewRoutes = require("../routes/reviewRoutes");
-const authRoutes = require("../routes/authRoutes");
+const authRoutes = require("../routes/authroutes");
 
 const app = express();
 
