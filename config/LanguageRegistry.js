@@ -1,19 +1,4 @@
 const languageRegistry = {
-    c: {
-        name: "C",
-        acceptedByApi: true
-    },
-
-    cpp: {
-        name: "C++",
-        acceptedByApi: true
-    },
-
-    csharp: {
-        name: "C#",
-        acceptedByApi: true
-    },
-
     go: {
         name: "Go",
         acceptedByApi: true

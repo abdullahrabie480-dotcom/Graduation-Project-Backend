@@ -1,6 +1,6 @@
-const { diffLines, createTwoFilesPatch } = require("diff");
-const generateDiff = (oldCode, newCode) => {
+const { createTwoFilesPatch } = require("diff");
 
+const generateDiff = (oldCode, newCode) => {
     const patch = createTwoFilesPatch(
         "oldCode",
         "newCode",
@@ -10,6 +10,5 @@ const generateDiff = (oldCode, newCode) => {
 
     return patch;
 };
-
 
 module.exports = generateDiff;

@@ -2,7 +2,6 @@ const jwt = require("jsonwebtoken");
 
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;
-    console.log("Authorization Header:", authHeader);
 
     if (!authHeader) {
         return res.status(401).json({
@@ -10,11 +9,19 @@ const verifyToken = (req, res, next) => {
         });
     }
 
-    const token = authHeader.split(" ")[1];
+    const [scheme, token] = authHeader.split(" ");
 
-    if (!token) {
+    if (scheme !== "Bearer" || !token || authHeader.split(" ").length !== 2) {
         return res.status(401).json({
             message: "Access denied. Invalid token format"
+        });
+    }
+
+    if (!process.env.JWT_SECRET) {
+        console.error("JWT_SECRET is not configured");
+
+        return res.status(500).json({
+            message: "Internal server configuration error"
         });
     }
 

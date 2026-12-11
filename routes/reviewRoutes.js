@@ -3,8 +3,9 @@ const express = require("express");
 const router = express.Router();
 
 const reviewCode = require("../controllers/reviewController");
+const verifyToken = require("../middleware/authMiddleware");
 
-// POST API لمراجعة الكود
-router.post("/review", reviewCode);
+// Protected Code Review API
+router.post("/review", verifyToken, reviewCode);
 
 module.exports = router;

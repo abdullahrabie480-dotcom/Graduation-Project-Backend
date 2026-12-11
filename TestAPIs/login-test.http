@@ -1,6 +1,7 @@
-POST http://localhost:3000/api/review
+POST http://localhost:3000/api/localhost:3000/api/review
+Content-Type: application/json
 {
-  "old_code": "x = 10",
-  "new_code": "x = 20",
-  "language": "Python"
+  "old_code": "print('Hello World')",
+  "new_code": "print('Hello Backend')",
+  "language": "python"
 }

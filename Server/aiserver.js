@@ -10,7 +10,10 @@ const sendCodeToAI = async (data) => {
             process.env.AI_API_URL,
             data,
             {
-                timeout: 30000
+                timeout: 30000,
+                headers: {
+                    "Content-Type": "application/json"
+                }
             }
         );
 
@@ -23,11 +26,17 @@ const sendCodeToAI = async (data) => {
             status: error.response?.status,
             response: error.response?.data
         });
-
-        if (error.code === "ECONNABORTED") {
-            error.message = "AI service request timed out";
-        }
-
+if (
+    error.code === "ECONNREFUSED" ||
+    error.code === "ETIMEDOUT" ||
+    error.code === "ECONNABORTED" ||
+    error.code === "ENOTFOUND" ||
+    error.code === "EAI_AGAIN"
+) {
+    return res.status(503).json({
+        message: "AI service is currently unavailable"
+    });
+}
         throw error;
     }
 };
